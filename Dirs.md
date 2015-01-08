@@ -1,12 +1,13 @@
 # Repository structure
 
 * `conf/` - Contains configuration files for Chef named after environments.
-* `cookbooks/` - Cookbooks gathered by Berkshelf. 
+* `cookbooks/` - Cookbooks gathered by Berkshelf.
 * `data_bags/` - Data Bags and items. JSON format is used.
 * `definitions/` - Packer templates for Vagrant baseboxes. Ypu may add other types as well.
 * `misc/` - Useful scripts and files for particular Infrastructure project.
 * `nodes/` - Run-list definitions for each node specified by FQDN. May be symlinks.
-* `roles/` - Roles in Ruby format. Not JSON because of comments, but you may change that. 
+* `pkg/` - Resulting tarball stored here.
+* `roles/` - Roles in Ruby format. Not JSON because of comments, but you may change that.
 * `site-local/` - Cookbooks specific to this very local infrastructure that are unusable anywhere else.
 * `Berksfile` - List of cookbooks to fetch and pack. Dependencies will be solved by Berkshelf.
 * `Berksfile.lock` - Versions of all cookbooks and dependencies.
@@ -14,3 +15,33 @@
 * `Gemfile.lock` - Versions of gems and dependencies.
 * `Rakefile` - Rake targets for cuisine tasks.
 * `Vagrantfile` - Vagrant boxes configuration.
+
+# conf
+
+Chef-solo and other configuration files for different environments of
+Infrastructure. They are not processes automatically, use them in a
+way you like.
+
+# cookbooks
+
+This directory contains the cookbooks used to configure systems in
+your infrastructure. Berkshelf will fetch all cookbooks listed in
+Beksfile, including dependencies, and put them here.
+
+You should not do any manual changes here except one special case
+during development. When you want to quickly change some cookbook and
+test it in running vm you can do `rake qpack` to pack tarball with
+current contents of `cookbooks` directory. Don't forget to reproduce
+your changes later in corresponding cookbook repository.
+
+# data_bags
+
+Each subdirectory represents a Data Bag and contains JSON files for
+data bag items. Sometimes one may want to generate databags items
+with scripts (JSON is easy!) for example items with users' ssh keys.
+
+# definitions
+
+In older version of chef-cuisine veewee was used for Vagrant boxes
+generation. When we moved to packer the old directory name left, so
+feel free to submit PR fixing this issue.
