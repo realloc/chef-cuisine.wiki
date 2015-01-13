@@ -12,4 +12,8 @@ everything.
 Download debian package from
 [ChefDK site](https://downloads.chef.io/chef-dk/) and install it.
 
+```bash
+realloc@yuki:~$ wget https://opscode-omnibus-packages.s3.amazonaws.com/debian/6/x86_64/chefdk_0.3.5-1_amd64.deb
+realloc@yuki:~$ sudo dpkg -i chefdk_0.3.5-1_amd64.deb
+```
 
