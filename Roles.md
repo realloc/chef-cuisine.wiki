@@ -28,4 +28,7 @@ describe different role types later.
 Roles in chef-cuisine are artificially divided into different types.
 They are all equal technically, but have logical difference.
 
+![Chef attribute precedence](pic/overview_chef_attributes_precedence.png)
+![Chef attribute table](pic/overview_chef_attributes_table.png)
+
 ## Basic roles
