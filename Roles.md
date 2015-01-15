@@ -7,8 +7,9 @@ repository and get it from resulting tarball from `nodes` directory.
 
 For each node there must be a json file named after node's FQDN.
 
+Example for `nodes/ryoko.tanabata.dev.json`
+
 ```json
-realloc@yuki:~/tanabata-cuisine/nodes$ cat ryoko.tanabata.dev.json
 {
     "run_list": [ "role[tanabata-base]",
                   "role[solo-env-dev]",
