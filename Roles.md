@@ -26,7 +26,17 @@ describe different role types later.
 # Role types
 
 Roles in chef-cuisine are artificially divided into different types.
-They are all equal technically, but have logical difference.
+They are all equal technically, but have logical difference. The
+reason is we want to combine roles and let Chef merge their run-lists
+and attributes. Run list get merged in the order of appearance.
+Attributes are a bit trickier.
+
+Here is a picture on how chef does that for attributes. But you should
+read [documentation](https://docs.chef.io/attributes.html) for better
+understanding. In short, we use `override` level in roles and stack
+them to have predictable attributes merge starting from setting most
+general attributes in the start of run-list and leaving more specific
+at the end.
 
 ![Chef attribute precedence](pic/overview_chef_attributes_precedence.png)
 ![Chef attribute table](pic/overview_chef_attributes_table.png)
