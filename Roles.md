@@ -49,7 +49,31 @@ add recipes configuring timezones, ntp, users, firewalls, etc.
 
 ## Functional role
 
+Roles to configure some piece of functionality like web frontend,
+database or package repository. Functional roles should be usable in
+all environments without any modifications. They might contain some
+safe attribute values to be overridden by roles next in run-list.
+
 ## Environment role
 
+Roles that emulate chef environments. Contain only attributes, no
+run-list items allowed.
+
+You may ask why don't we use real Chef environments, as they are
+supported even in chef-solo? The answer is in attribute merge
+precedence. Let's look at following example for imaginary two node
+cluster.
+
+```json
+"run_list": [ "role[tanabata-base]",
+              "role[relay-cluster]",
+              "role[solo-env-dc2]",
+              "role[solo-env-relay-dc2]",
+              "role[relay01_dc2_tanabata_tld]"
+            ]
+```
+
+
 ## Node-specific role
+
 
