@@ -65,14 +65,34 @@ precedence. Let's look at following example for imaginary two node
 cluster.
 
 ```json
+{
 "run_list": [ "role[tanabata-base]",
               "role[relay-cluster]",
               "role[solo-env-dc2]",
               "role[solo-env-relay-dc2]",
               "role[relay01_dc2_tanabata_tld]"
             ]
+}
 ```
 
+If we are using real environment for solo-env-dc2, then a base role's
+attribute will override attributed from environment. Ok, we could use
+`default` level for attributes in base and functional roles and use
+`overrride` in environment, but then we couldn't have node-specific
+roles. Ok, we could use `force_override` and set attributes in node's
+attribute file, not in role. But then how could we add sub-environment
+for relay-dc2 cluster? No way to do it, and we already get
+counter-intuitive system very hard to understand and maintain.
+
+Environments could have been usable for us if steps 3-4 and 11-12 were
+switched. But they are not.~~OpsCode~~ Chef Software Inc. says it's
+done this way for scenario when a role uses `default` level for
+attributes and Env may `override` it. But in such scenario we are
+unable to have specific attributes for groups of nodes or single
+nodes.
+
+So the solution with emulating environments via roles is more
+flexible, predictable and easier to understand and maintain.
 
 ## Node-specific role
 
