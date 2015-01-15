@@ -41,4 +41,15 @@ at the end.
 ![Chef attribute precedence](pic/overview_chef_attributes_precedence.png)
 ![Chef attribute table](pic/overview_chef_attributes_table.png)
 
-## Basic roles
+## Basic role
+
+The most generic role that should be applied to all nodes in
+infrastructure. It's the first role in run-list. It's a good place to
+add recipes configuring timezones, ntp, users, firewalls, etc.
+
+## Functional role
+
+## Environment role
+
+## Node-specific role
+
