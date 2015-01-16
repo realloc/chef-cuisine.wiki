@@ -85,7 +85,7 @@ for relay-dc2 cluster? No way to do it, and we already get
 counter-intuitive system very hard to understand and maintain.
 
 Environments could have been usable for us if steps 3-4 and 11-12 were
-switched. But they are not.~~OpsCode~~ Chef Software Inc. says it's
+switched. But they are not. ~~OpsCode~~ Chef Software Inc. says it's
 done this way for scenario when a role uses `default` level for
 attributes and Env may `override` it. But in such scenario we are
 unable to have specific attributes for groups of nodes or single
@@ -96,4 +96,5 @@ flexible, predictable and easier to understand and maintain.
 
 ## Node-specific role
 
-
+Here goes everything related to one particular node only. Network
+configuration, ssh keys, password, local kludges.
