@@ -98,3 +98,7 @@ flexible, predictable and easier to understand and maintain.
 
 Here goes everything related to one particular node only. Network
 configuration, ssh keys, password, local kludges.
+
+Node roles are named afer node's FQDN, but with dots replased by
+underscore. Use undescrore instead of dots and dash instead of space
+to avoid problems with parsing role names.
