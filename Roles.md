@@ -78,7 +78,7 @@ cluster.
 If we are using real environment for solo-env-dc2, then a base role's
 attribute will override attributed from environment. Ok, we could use
 `default` level for attributes in base and functional roles and use
-`overrride` in environment, but then we couldn't have node-specific
+`override` in environment, but then we couldn't have node-specific
 roles. Ok, we could use `force_override` and set attributes in node's
 attribute file, not in role. But then how could we add sub-environment
 for relay-dc2 cluster? No way to do it, and we already get
@@ -98,3 +98,7 @@ flexible, predictable and easier to understand and maintain.
 
 Here goes everything related to one particular node only. Network
 configuration, ssh keys, password, local kludges.
+
+Node roles are named afer node's FQDN, but with dots replased by
+underscore. Use undescrore instead of dots and dash instead of space
+to avoid problems with parsing role names.
