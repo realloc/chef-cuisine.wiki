@@ -18,7 +18,7 @@
 
 ## conf
 
-Chef-solo and other configuration files for different environments of
+Chef and other configuration files for different environments of
 Infrastructure. They are not processes automatically, use them in a
 way you like.
 

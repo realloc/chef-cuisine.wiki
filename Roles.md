@@ -2,7 +2,7 @@
 
 Each node has a run-list. When using Chef-Server, chef-client gets
 run-list from server on each run. Chef-cuisine is designed to use
-chef-solo for may reasons, so we have to manage run-list in our
+chef-solo (or chef client in local-mode) for many reasons, so we have to manage run-list in our
 repository and get it from resulting tarball from `nodes` directory.
 
 For each node there must be a json file named after node's FQDN.

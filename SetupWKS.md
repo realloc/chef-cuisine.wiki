@@ -47,8 +47,9 @@ It works!
 ## Vagrant
 
 We will need Vagrant to setup local virtual machines to test and
-develop infrastructure code.
-It has [Debian packages](https://www.vagrantup.com/downloads.html)!
+develop infrastructure code. Version >= 1.7.1 is required ecause of
+chef-zero support.
+Use official [Debian packages](https://www.vagrantup.com/downloads.html).
 
 ```bash
 realloc@yuki:~$ wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb
